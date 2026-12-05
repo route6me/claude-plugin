@@ -93,7 +93,7 @@ Fetch a URL through your Route6 IPv6 identity. Add render_js:true to render Java
 
 ### `web_search`
 
-Search the web using Route6 infrastructure via SearXNG.
+Search the web. Returns titles, URLs and snippets. Uses scraper credits.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -104,7 +104,7 @@ Search the web using Route6 infrastructure via SearXNG.
 
 ### `web_browse`
 
-Interactive browser session via Playwright. Navigate, click, type, scroll, extract content.
+A real browser session run by Route6: open a page, click, type, scroll and extract content. Uses scraper credits.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

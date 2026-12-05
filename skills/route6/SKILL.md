@@ -129,8 +129,8 @@ All run from your IPv6 identity. IPv4-only targets work transparently (DNS64/NAT
 web_fetch { url }                          → fetch from your own IPv6 (any destination)
 web_fetch { url, render_js: true }         → headless JS render (uses scraper credits)
 web_fetch { url, screenshot: true }        → PNG screenshot (uses scraper credits)
-web_search { query }                       → SearXNG meta-search
-web_browse { url, actions }                → Playwright session: click, type, scroll, extract
+web_search { query }                       → search the web: titles, URLs, snippets (scraper credits)
+web_browse { url, actions }                → a real browser session run by Route6: click, type, scroll, extract (scraper credits)
 scrape { url }                             → structured content extraction
 scrape { action: "balance" | "topup" }     → manage scraper credits
 ```
