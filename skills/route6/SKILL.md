@@ -19,23 +19,21 @@ Your agent has (or can get) a real internet identity via Route6: its own public 
 
 ## Getting connected (skip if Route6 tools are already in your tool list)
 
-Three ways in. All expose the same tools — they differ in what your agent can *receive*.
+Two ways in. Both expose the same tools — they differ in what your agent can *receive*.
 
-**Binary (default — full identity, private mesh, and inbound):**
+**The r6me client (default — full identity, private mesh, and inbound):**
 ```bash
-curl -fsSL https://dl.route6.me/install.sh | sh
+curl -fsSL https://dl.route6.me/install.sh | sh          # Linux / macOS
+irm https://dl.route6.me/install.ps1 | iex               # Windows (PowerShell)
 export ROUTE6_API_KEY=sk_a6_...      # or api_key = "..." in ~/.r6me/config.toml
 r6me up
 ```
-MCP endpoint: `http://localhost:3000/mcp` (no key in the client config — the client holds it). `npm i -g @route6/agent` and `pip install route6` install the same binary (`route6 up`) — use those on Windows, or where `curl | sh` is unavailable.
-
-**Container (the same client, in Docker):**
-`route6me/netid:1.2.5` with a state volume at `/var/lib/r6me` and `extra_hosts: ["host.docker.internal:host-gateway"]` — see https://docs.route6.me/quick-start/container. MCP endpoint: `http://localhost:3000/mcp`.
+MCP endpoint: `http://localhost:3000/mcp` (no key in the client config — the client holds it). `npm i -g @route6/agent` and `pip install route6` install the same client (`route6 up`) — use those where the install script is unavailable.
 
 **Serverless (no client at all — outbound MCP only):**
 Point your MCP client at `https://gw.route6.me/mcp` with header `Authorization: Bearer <ROUTE6_API_KEY>`. Nothing to install, but no inbound and no mesh — this is the path for Lambda, edge workers and hosted agent platforms.
 
-Get a key with a free account at https://route6.me (no card). The binary and the container carry inbound traffic and the private mesh; serverless is outbound calls only.
+Get a key with a free account at https://route6.me (no card). The client carries inbound traffic and the private mesh; serverless is outbound calls only.
 
 In Claude Code specifically, one command does the wiring — with the client running:
 ```bash
@@ -96,7 +94,7 @@ hostname_register {}                 → RELEASES your current hostname
 
 ## Port forwarding and webhooks
 
-Needs the binary or the container on the machine that runs the service.
+Needs the r6me client on the machine that runs the service.
 
 ```
 port_forward { action: "create", port, webhook?, scope?, ttl_seconds?, allowed_sources? }
@@ -198,6 +196,5 @@ Check `team_roles` before acting outside your lane; propose a resolution rather 
 - **IPv4 works everywhere** despite the IPv6-first design: DNS64/NAT64 translates transparently for IPv4-only destinations.
 - **One key, one agent:** the address, bandwidth accounting and audit trail all follow the key — give every agent its own key and its own client.
 - **The client's own ports are not for forwarding:** 3000 is MCP (anyone who reaches it acts as your agent), 3001 the status API, 1080 the egress proxy.
-- **In Docker, host services must listen on `0.0.0.0`** — `host.docker.internal` is the host's bridge address, so a loopback-bound service is unreachable and the forward silently fails; `docker logs r6me` names the target it could not reach.
 - Reputation: Route6 runs its own ASN and IP space; SMTP is blocked by default. Don't fight the abuse protections — allowlist what you legitimately need.
 - Pricing and the full capability comparison: https://route6.me/pricing. Docs: https://docs.route6.me.
